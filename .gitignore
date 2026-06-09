@@ -38,3 +38,6 @@ Thumbs.db
 
 # Project user data
 .reviewer/
+
+# Claude Code project context
+CLAUDE.md
