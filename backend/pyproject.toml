@@ -1,0 +1,50 @@
+[project]
+name = "reviewer"
+version = "0.1.0"
+description = "AI-powered code review agent (backend)"
+requires-python = ">=3.13"
+dependencies = [
+    "langgraph>=0.2",
+    "langchain-litellm>=0.6.5",
+    "litellm>=1.82.6,<2.0.0",
+    "pydantic>=2.5",
+    "pathspec>=0.12",
+    "pywebview>=6.0",
+    "keyring>=24",
+    "rich>=13",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.6",
+    "mypy>=1.10",
+]
+
+[project.scripts]
+reviewer = "reviewer.cli:main"
+reviewer-app = "reviewer.app:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/reviewer"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+warn_return_any = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
