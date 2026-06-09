@@ -1,11 +1,11 @@
 # Code Review AI Agent
 
-桌面应用形式的 AI 代码审查工具，BYOK（接入自己的大模型 API Key）。选一个文件夹 → 选模型 → 配置排除规则 → 后端遍历并发跑 LLM → 前端实时显示按文件分组的评论。
+桌面应用形式的 AI 代码审查工具，BYOK（Bring Your Own Key）模式。在应用内填写自己的大模型 API Key → 选一个文件夹 → 配置排除规则 → 一键扫描，后端并发审查，前端实时显示按文件分组的评论。API Key 存储在系统 keychain 中，不写入任何文件。
 
 ## 核心功能
 
 - **多 Provider 支持** — Anthropic / OpenAI / DeepSeek / 阿里云百炼 / Moonshot / 火山方舟 / MiniMax / Gemini / OpenRouter / Ollama（本地）
-- **BYOK 模式** — API Key 存系统 keychain（Windows Credential Manager / macOS Keychain），不写文件
+- **BYOK 模式** — 在应用 UI 中填写 API Key，自动存入系统 keychain（Windows Credential Manager / macOS Keychain），不写文件、不依赖环境变量
 - **并发扫描** — ThreadPoolExecutor 并发审查，前端实时推送进度
 - **四维审查** — 通用代码质量 / 安全漏洞 / Bug 逻辑错误 / 项目专属规则
 - **排除规则** — 支持 gitignore 格式的排除文件，可自定义
@@ -63,7 +63,7 @@ cd frontend && npm run dev
 cd backend && uv run reviewer-app --dev
 ```
 
-应用启动后:
+应用启动后（无需设置任何环境变量）:
 
 1. 在 UI 里选 Provider、填模型名和 API Key
 2. API Key 会自动存到系统 keychain，下次启动自动读出
@@ -76,9 +76,9 @@ cd frontend && npm run build       # 产出 dist/
 cd backend && uv run reviewer-app  # 不加 --dev，加载 dist/index.html
 ```
 
-### 3. 仅用 CLI（无 UI，直接扫目录）
+### 3. CLI 模式（可选，无 UI，直接扫目录）
 
-CLI 不读 keyring，API Key 通过参数或环境变量传入:
+CLI 模式不经过桌面 UI，API Key 需要通过命令行参数或环境变量传入:
 
 ```bash
 cd backend
@@ -94,9 +94,32 @@ uv run reviewer scan ../frontend/src \
     --api-key sk-ant-...
 ```
 
+### 4. 打包为 exe
+
+```bash
+# 安装 PyInstaller (如果还没装)
+cd backend && uv pip install pyinstaller
+
+# 一键构建 (前端 build + PyInstaller 打包)
+cd .. && python build.py
+
+# 产物在 dist/CodeReviewAgent/CodeReviewAgent.exe
+```
+
+也可以分步执行：
+
+```bash
+python build.py --skip-frontend   # 只跑 PyInstaller，跳过前端构建
+python build.py --onefile          # 打成单文件 exe（启动较慢）
+```
+
 ### Provider 速查表
 
-| Provider | 模型字符串 | 环境变量 |
+桌面应用模式下在 UI 中选择 Provider 并填写 API Key 即可，无需设置环境变量。
+
+CLI 模式下 API Key 通过 `--api-key` 参数或环境变量传入，对应的环境变量名见下表：
+
+| Provider | 模型字符串 | CLI 环境变量 |
 |---|---|---|
 | Anthropic | `anthropic/claude-sonnet-4-6` | `ANTHROPIC_API_KEY` |
 | OpenAI | `openai/gpt-5.5` / `openai/gpt-5.5-pro` | `OPENAI_API_KEY` |

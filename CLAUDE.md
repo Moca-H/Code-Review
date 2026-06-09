@@ -76,7 +76,7 @@ Vue 3 SPA (Vite dev / pywebview 内置 HTTP)
 | V3 | 历史扫描记录 + diff 对比 | 待办 |
 | V3 | 单文件依赖图分析,review 时把上游函数定义送给模型 | 待办 |
 | V4 | Apply mode: 让模型生成 patch,用户审完一键应用 | 待办 |
-| V4 | PyInstaller / Nuitka 打包 exe | 待办 |
+| V4 | PyInstaller 打包 exe | ✅ |
 
 ## 用户偏好
 

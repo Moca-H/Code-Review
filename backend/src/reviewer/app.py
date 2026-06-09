@@ -14,13 +14,12 @@ from pathlib import Path
 
 import webview
 
+from ._paths import resource_path
 from .api import Api
 
 DEV_URL = "http://localhost:5173"
 
-# backend/src/reviewer/app.py → project_root = parents[3]
-PROJECT_ROOT = Path(__file__).resolve().parents[3]
-FRONTEND_DIST = PROJECT_ROOT / "frontend" / "dist"
+FRONTEND_DIST = resource_path("frontend", "dist")
 
 
 def main() -> int:

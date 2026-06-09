@@ -20,6 +20,7 @@ dev = [
     "pytest-asyncio>=0.24",
     "ruff>=0.6",
     "mypy>=1.10",
+    "pyinstaller>=6.0",
 ]
 
 [project.scripts]

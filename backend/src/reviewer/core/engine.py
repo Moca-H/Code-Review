@@ -12,6 +12,7 @@ from pathlib import Path
 
 from langchain_core.output_parsers import PydanticOutputParser
 
+from .._paths import resource_path
 from .llm import get_llm
 from .planner import run_planner
 from .prompts import (
@@ -24,7 +25,7 @@ from .providers import deep_mode_incompatibility_reason, language_for
 from .scanner import build_exclude_spec, inspect_selected_file, iter_code_files
 from .schemas import AgentStep, FileReview, ProjectProfile, ReviewResult, ScanJobConfig
 
-DEFAULT_RULES_PATH = Path(__file__).parent.parent / "rules" / "default.md"
+DEFAULT_RULES_PATH = resource_path("rules", "default.md")
 
 
 def _number_lines(text: str) -> str:

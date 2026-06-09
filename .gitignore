@@ -22,7 +22,6 @@ node_modules/
 # Build outputs
 dist/
 build/
-*.spec
 
 # Editor / OS
 .vscode/
